@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - PlayNight</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PlayNight</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="playnigth.html">Explorar</a>
+            <a href="playnight2.html">Eventos</a>
+        </nav>
+    </header>
+
+    <main class="pesquisa">
+
+        <h2>Encontre seu próximo rolê!</h2>
+        <p>Personalize sua busca e descubra lugares incríveis.</p>
+
+        <section class="filtros">
+
+            <h3>O que você gosta?</h3>
+
+            <div class="opcoes">
+                <label><input type="checkbox" name="gosto" value="Festas"> Festas</label>
+                <label><input type="checkbox" name="gosto" value="Shows"> Shows</label>
+                <label><input type="checkbox" name="gosto" value="Dança"> Dança</label>
+                <label><input type="checkbox" name="gosto" value="Esportes"> Esportes</label>
+                <label><input type="checkbox" name="gosto" value="Música"> Música</label>
+                <label><input type="checkbox" name="gosto" value="Cultura"> Cultura</label>
+            </div>
+
+            <h3>Onde você está?</h3>
+
+            <button type="button" onclick="buscarLocalizacao()">
+                Usar minha localização
+            </button>
+
+            <p id="localizacao">Localização não identificada.</p>
+
+            <h3>Quanto pretende gastar?</h3>
+
+            <label for="preco">Valor máximo:</label>
+            <input type="number" id="preco" placeholder="Ex: 100" min="0">
+
+            <button onclick="buscarEventos()">
+                Encontrar eventos
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>PlayNight © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
