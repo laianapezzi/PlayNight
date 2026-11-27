@@ -1,67 +1,93 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore - PlayNight</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Play Night | Explorar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
-    <header>
-        <h1>PlayNight</h1>
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <img src="imagens/logo.png" alt="Logo Play Night">
+        <span>PLAY NIGHT</span>
+    </a>
 
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="playnigth.html">Explorar</a>
-            <a href="playnight2.html">Eventos</a>
-        </nav>
-    </header>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a class="ativo" href="playnight.html">Explorar</a>
+        <a href="playnight2.html">Eventos</a>
+    </nav>
+</header>
 
-    <main class="pesquisa">
+<main class="pagina-explorar">
+    <section class="cabecalho-pagina">
+        <p class="subtitulo">ENCONTRA TEU PRÓXIMO ROLÊ</p>
+        <h1>O que vamos fazer <span>hoje?</span></h1>
+        <p>Escolhe tuas preferências e encontra algo que combine contigo.</p>
+    </section>
 
-        <h2>Encontre seu próximo rolê!</h2>
-        <p>Personalize sua busca e descubra lugares incríveis.</p>
+    <section class="explorar-layout">
+        <div class="filtros">
+            <h2>Personaliza tua busca</h2>
+            <p class="descricao">Conta pra gente o que tu procura.</p>
 
-        <section class="filtros">
+            <form id="formBusca">
+                <label>O que tu quer fazer?</label>
 
-            <h3>O que você gosta?</h3>
+                <div class="opcoes">
+                    <label><input type="checkbox" name="categoria" value="Festas"> Festas</label>
+                    <label><input type="checkbox" name="categoria" value="Shows"> Shows</label>
+                    <label><input type="checkbox" name="categoria" value="Dança"> Dança</label>
+                    <label><input type="checkbox" name="categoria" value="Esportes"> Esportes</label>
+                    <label><input type="checkbox" name="categoria" value="Música"> Música</label>
+                    <label><input type="checkbox" name="categoria" value="Cultura"> Cultura</label>
+                </div>
 
-            <div class="opcoes">
-                <label><input type="checkbox" name="gosto" value="Festas"> Festas</label>
-                <label><input type="checkbox" name="gosto" value="Shows"> Shows</label>
-                <label><input type="checkbox" name="gosto" value="Dança"> Dança</label>
-                <label><input type="checkbox" name="gosto" value="Esportes"> Esportes</label>
-                <label><input type="checkbox" name="gosto" value="Música"> Música</label>
-                <label><input type="checkbox" name="gosto" value="Cultura"> Cultura</label>
+                <label for="localizacao">Onde tu quer ir?</label>
+                <input type="text" id="localizacao" placeholder="Ex: Porto Alegre">
+
+                <button type="button" class="botao-secundario" onclick="buscarLocalizacao()">
+                    <span>⌖</span> Usar minha localização
+                </button>
+
+                <label for="preco">Quanto tu pretende gastar?</label>
+                <div class="campo-preco">
+                    <span>R$</span>
+                    <input type="number" id="preco" min="0" placeholder="Ex: 100">
+                </div>
+
+                <button type="submit" class="botao botao-busca">
+                    ENCONTRAR EVENTOS
+                </button>
+            </form>
+        </div>
+
+        <div class="explorar-imagens">
+            <div class="imagem-explorar grande">
+                <img src="imagens/festa.jpg" alt="Festa">
+                <span>Vive a noite</span>
             </div>
 
-            <h3>Onde você está?</h3>
+            <div class="imagem-explorar">
+                <img src="imagens/show.jpg" alt="Show">
+                <span>Sente a música</span>
+            </div>
 
-            <button type="button" onclick="buscarLocalizacao()">
-                Usar minha localização
-            </button>
+            <div class="imagem-explorar">
+                <img src="imagens/esporte.jpg" alt="Esporte">
+                <span>Experimenta algo novo</span>
+            </div>
+        </div>
+    </section>
+</main>
 
-            <p id="localizacao">Localização não identificada.</p>
+<footer class="rodape">
+    <p>PLAY NIGHT © 2026 — Encontra teu próximo rolê.</p>
+</footer>
 
-            <h3>Quanto pretende gastar?</h3>
-
-            <label for="preco">Valor máximo:</label>
-            <input type="number" id="preco" placeholder="Ex: 100" min="0">
-
-            <button onclick="buscarEventos()">
-                Encontrar eventos
-            </button>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>PlayNight © 2026</p>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>

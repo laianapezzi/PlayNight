@@ -1,43 +1,96 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlayNight</title>
+    <title>Play Night | Início</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
-    <header>
-        <h1>PlayNight</h1>
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <img src="imagens/logo.png" alt="Logo Play Night">
+        <span>PLAY NIGHT</span>
+    </a>
 
-       <nav>
-    <a href="index.html">Início</a>
-    <a href="playnight.html">Explorar</a>
-    <a href="playnight2.html">Eventos</a>
-</nav>
-    </header>
+    <nav class="menu">
+        <a class="ativo" href="index.html">Início</a>
+        <a href="playnight.html">Explorar</a>
+        <a href="playnight2.html">Eventos</a>
+    </nav>
+</header>
 
-    <main class="inicio">
-        <div class="conteudo">
-            <h2>Sua próxima diversão começa aqui!</h2>
-
+<main>
+    <section class="hero">
+        <div class="hero-conteudo">
+            <p class="subtitulo">A NOITE É TUA</p>
+            <h1>Descobre teu próximo <span>rolê.</span></h1>
             <p>
-                Descubra festas, shows e experiências perto de você.
-                Encontre eventos que combinam com seus gostos e seu bolso.
+                Os melhores eventos, experiências e lugares
+                para aproveitar sem gastar muito.
             </p>
-
-            <button onclick="irParaExplorar()">
-                Encontrar eventos
-            </button>
+            <a href="playnight.html" class="botao">EXPLORAR EVENTOS</a>
         </div>
-    </main>
 
-    <footer>
-        <p>PlayNight © 2026 - Descubra. Explore. Divirta-se.</p>
-    </footer>
+        <div class="hero-imagem">
+            <img src="imagens/destaque.jpg" alt="Evento noturno">
+        </div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="categorias">
+        <div class="titulo-secao">
+            <p class="subtitulo">ENCONTRA O TEU ESTILO</p>
+            <h2>O que tu quer fazer?</h2>
+        </div>
+
+        <div class="grade-categorias">
+            <a href="playnight.html?categoria=Festas" class="categoria-card">
+                <img src="imagens/festa.jpg" alt="Festas">
+                <div class="categoria-texto">
+                    <h3>Festas</h3>
+                    <span>Descobre a noite</span>
+                </div>
+            </a>
+
+            <a href="playnight.html?categoria=Shows" class="categoria-card">
+                <img src="imagens/show.jpg" alt="Shows">
+                <div class="categoria-texto">
+                    <h3>Shows</h3>
+                    <span>Vive a música</span>
+                </div>
+            </a>
+
+            <a href="playnight.html?categoria=Esportes" class="categoria-card">
+                <img src="imagens/esporte.jpg" alt="Esportes">
+                <div class="categoria-texto">
+                    <h3>Esportes</h3>
+                    <span>Movimenta teu dia</span>
+                </div>
+            </a>
+
+            <a href="playnight.html?categoria=Cultura" class="categoria-card">
+                <img src="imagens/cultura.jpg" alt="Cultura">
+                <div class="categoria-texto">
+                    <h3>Cultura</h3>
+                    <span>Explora experiências</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="chamada">
+        <p class="subtitulo">TEU TEMPO. TEU DINHEIRO. TEU ROLÊ.</p>
+        <h2>Tem sempre algo acontecendo.</h2>
+        <a href="playnight.html" class="botao">ENCONTRAR EVENTOS</a>
+    </section>
+</main>
+
+<footer class="rodape">
+    <p>PLAY NIGHT © 2026 — Encontra teu próximo rolê.</p>
+</footer>
+
 </body>
 </html>

@@ -1,45 +1,50 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eventos - PlayNight</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Play Night | Eventos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
-    <header>
-        <h1>PlayNight</h1>
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <img src="imagens/logo.png" alt="Logo Play Night">
+        <span>PLAY NIGHT</span>
+    </a>
 
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="playnigth.html">Explorar</a>
-            <a href="playnight2.html">Eventos</a>
-        </nav>
-    </header>
+    <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="playnight.html">Explorar</a>
+        <a class="ativo" href="playnight2.html">Eventos</a>
+    </nav>
+</header>
 
-    <main class="eventos">
+<main class="pagina-eventos">
+    <section class="cabecalho-pagina">
+        <p class="subtitulo">ESCOLHE TEU PRÓXIMO DESTINO</p>
+        <h1>Eventos para <span>aproveitar.</span></h1>
+        <p id="resumoBusca">Descobre opções que combinam contigo.</p>
+    </section>
 
-        <h2>Eventos para você!</h2>
-        <p>Confira algumas opções para aproveitar seu tempo livre.</p>
+    <div class="barra-resultados">
+        <h2>Eventos encontrados</h2>
+        <a href="playnight.html" class="link-voltar">Alterar filtros ↗</a>
+    </div>
 
-        <div id="listaEventos" class="lista-eventos">
+    <section id="listaEventos" class="grade-eventos">
+        <p class="mensagem-vazia">
+            Usa a página Explorar para encontrar eventos.
+        </p>
+    </section>
+</main>
 
-            <p>Faça uma pesquisa para encontrar eventos!</p>
+<footer class="rodape">
+    <p>PLAY NIGHT © 2026 — Encontra teu próximo rolê.</p>
+</footer>
 
-        </div>
-
-        <button onclick="voltarParaFiltros()">
-            Alterar filtros
-        </button>
-
-    </main>
-
-    <footer>
-        <p>PlayNight © 2026</p>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
