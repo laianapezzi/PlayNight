@@ -1,184 +1,196 @@
 
-const eventos = [
-    {
-        nome: "Noite de Música",
-        categoria: "Festas",
-        descricao: "Uma noite para curtir com os amigos.",
-        local: "Porto Alegre",
-        data: "15/12/2026",
-        horario: "21h",
-        preco: 35,
-        imagem: "imagens/festa.jpg"
-    },
-    {
-        nome: "Festival de Música",
-        categoria: "Shows",
-        descricao: "Uma experiência musical cheia de energia.",
-        local: "Porto Alegre",
-        data: "18/12/2026",
-        horario: "19h",
-        preco: 60,
-        imagem: "imagens/show.jpg"
-    },
-    {
-        nome: "Encontro Esportivo",
-        categoria: "Esportes",
-        descricao: "Atividade para movimentar o dia.",
-        local: "Canoas",
-        data: "20/12/2026",
-        horario: "10h",
-        preco: 20,
-        imagem: "imagens/esporte.jpg"
-    },
-    {
-        nome: "Mostra Cultural",
-        categoria: "Cultura",
-        descricao: "Arte, cultura e novas experiências.",
-        local: "Porto Alegre",
-        data: "22/12/2026",
-        horario: "16h",
-        preco: 15,
-        imagem: "imagens/cultura.jpg"
-    },
-    {
-        nome: "Aula de Dança",
-        categoria: "Dança",
-        descricao: "Uma atividade para aprender e se divertir.",
-        local: "Canoas",
-        data: "23/12/2026",
-        horario: "18h",
-        preco: 25,
-        imagem: "imagens/esporte.jpg"
-    },
-    {
-        nome: "Encontro Musical",
-        categoria: "Música",
-        descricao: "Uma programação para quem ama música.",
-        local: "Porto Alegre",
-        data: "26/12/2026",
-        horario: "17h",
-        preco: 30,
-        imagem: "imagens/show.jpg"
-    }
-];
+document.addEventListener("DOMContentLoaded", function () {
 
-// BUSCA DE EVENTOS
+    // MENU PARA CELULAR
 
-const formulario = document.getElementById("formBusca");
+    const menuBotao = document.getElementById("menuBotao");
+    const menu = document.querySelector(".menu");
 
-if (formulario) {
-    const parametros = new URLSearchParams(window.location.search);
-    const categoriaInicial = parametros.get("categoria");
+    if (menuBotao && menu) {
 
-    if (categoriaInicial) {
-        const checkbox = document.querySelector(
-            `input[name="categoria"][value="${categoriaInicial}"]`
-        );
+        menuBotao.addEventListener("click", function () {
+            menu.classList.toggle("aberto");
 
-        if (checkbox) checkbox.checked = true;
+            const aberto = menu.classList.contains("aberto");
+            menuBotao.setAttribute("aria-expanded", aberto);
+        });
+
+        menu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                menu.classList.remove("aberto");
+                menuBotao.setAttribute("aria-expanded", "false");
+            });
+        });
     }
 
-    formulario.addEventListener("submit", function(event) {
-        event.preventDefault();
 
-        const categorias = Array.from(
-            document.querySelectorAll('input[name="categoria"]:checked')
-        ).map(item => item.value);
+    // FILTRO DE EVENTOS
 
-        const local = document.getElementById("localizacao").value.trim();
-        const preco = document.getElementById("preco").value;
+    const formFiltro = document.getElementById("formFiltro");
 
-        localStorage.setItem("categorias", JSON.stringify(categorias));
-        localStorage.setItem("local", local);
-        localStorage.setItem("preco", preco);
+    const modal = document.getElementById("modalResultado");
+    const fecharModal = document.getElementById("fecharModal");
 
-        window.location.href = "playnight2.html";
-    });
-}
+    const tituloResultado = document.getElementById("tituloResultado");
+    const descricaoResultado = document.getElementById("descricaoResultado");
+    const linkResultado = document.getElementById("linkResultado");
 
-// LOCALIZAÇÃO
 
-function buscarLocalizacao() {
-    const campo = document.getElementById("localizacao");
+    if (formFiltro && modal) {
 
-    if (!navigator.geolocation) {
-        alert("Teu navegador não suporta localização.");
-        return;
-    }
+        formFiltro.addEventListener("submit", function (event) {
 
-    campo.placeholder = "Buscando localização...";
+            event.preventDefault();
 
-    navigator.geolocation.getCurrentPosition(
-        function() {
-            campo.placeholder = "Localização identificada! Digita tua cidade.";
-            alert("Localização identificada. Digita tua cidade para filtrar os eventos.");
-        },
-        function() {
-            campo.placeholder = "Não foi possível acessar. Digita tua cidade.";
-            alert("Não conseguimos acessar tua localização. Tu pode digitar tua cidade.");
+            const gosto = document.getElementById("gosto").value;
+            const localizacao = document.getElementById("localizacao").value;
+            const experiencia = document.getElementById("experiencia").value;
+
+            if (!gosto || !localizacao || !experiencia) {
+                alert("Preencha todas as perguntas antes de continuar.");
+                return;
+            }
+
+            // PONTUAÇÃO DOS EVENTOS
+
+            let planeta = 0;
+            let pinkvenom = 0;
+
+            if (gosto === "shows") {
+                planeta++;
+            }
+
+            if (gosto === "festas") {
+                pinkvenom++;
+            }
+
+            if (localizacao === "xangri-la") {
+                planeta++;
+            }
+
+            if (localizacao === "porto-alegre") {
+                pinkvenom++;
+            }
+
+            if (experiencia === "musica") {
+                planeta++;
+            }
+
+            if (experiencia === "celebracao") {
+                pinkvenom++;
+            }
+
+
+            // ESCOLHA DO EVENTO
+
+            let eventoEscolhido;
+
+            if (planeta > pinkvenom) {
+                eventoEscolhido = "planeta";
+            }
+
+            else if (pinkvenom > planeta) {
+                eventoEscolhido = "pinkvenom";
+            }
+
+            else if (gosto === "shows") {
+                eventoEscolhido = "planeta";
+            }
+
+            else {
+                eventoEscolhido = "pinkvenom";
+            }
+
+
+            // MOSTRAR RESULTADO
+
+            if (eventoEscolhido === "planeta") {
+
+                tituloResultado.textContent = "Planeta Atlântida 2027";
+
+                descricaoResultado.textContent =
+                    "Pelas suas escolhas, um festival de música em Xangri-Lá pode ser uma ótima opção para você!";
+
+                linkResultado.href = "playnight2.html?evento=planeta";
+
+            }
+
+            else {
+
+                tituloResultado.textContent = "Pink Venom em Porto Alegre";
+
+                descricaoResultado.textContent =
+                    "Pelas suas escolhas, uma experiência musical em Porto Alegre pode combinar com você!";
+
+                linkResultado.href = "playnight2.html?evento=pinkvenom";
+            }
+
+            modal.classList.add("ativo");
+            modal.setAttribute("aria-hidden", "false");
+
+        });
+
+
+        // FECHAR MODAL PELO BOTÃO
+
+        if (fecharModal) {
+            fecharModal.addEventListener("click", function () {
+                modal.classList.remove("ativo");
+                modal.setAttribute("aria-hidden", "true");
+            });
         }
-    );
-}
 
-// MOSTRAR RESULTADOS
 
-function mostrarEventos() {
-    const lista = document.getElementById("listaEventos");
+        // FECHAR MODAL CLICANDO FORA
 
-    if (!lista) return;
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                modal.classList.remove("ativo");
+                modal.setAttribute("aria-hidden", "true");
+            }
+        });
 
-    const categorias = JSON.parse(
-        localStorage.getItem("categorias") || "[]"
-    );
 
-    const local = (localStorage.getItem("local") || "").toLowerCase();
-    const preco = localStorage.getItem("preco");
+        // FECHAR MODAL COM ESC
 
-    let filtrados = eventos.filter(evento => {
-        const combinaCategoria =
-            categorias.length === 0 || categorias.includes(evento.categoria);
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                modal.classList.remove("ativo");
+                modal.setAttribute("aria-hidden", "true");
+            }
+        });
 
-        const combinaLocal =
-            !local || evento.local.toLowerCase().includes(local);
-
-        const combinaPreco =
-            preco === "" || preco === null || evento.preco <= Number(preco);
-
-        return combinaCategoria && combinaLocal && combinaPreco;
-    });
-
-    const resumo = document.getElementById("resumoBusca");
-
-    if (resumo) {
-        resumo.textContent = `${filtrados.length} evento(s) encontrado(s).`;
     }
 
-    if (filtrados.length === 0) {
-        lista.innerHTML = `
-            <p class="mensagem-vazia">
-                Não encontramos eventos com esses filtros.
-                Tenta alterar tua busca!
-            </p>
-        `;
-        return;
+
+    // MOSTRAR O EVENTO ESCOLHIDO NA PLAYNIGHT2.HTML
+
+    const resultadoPlaneta = document.getElementById("resultado-planeta");
+    const resultadoPinkVenom = document.getElementById("resultado-pinkvenom");
+    const resultadoVazio = document.getElementById("resultado-vazio");
+
+    if (resultadoPlaneta && resultadoPinkVenom && resultadoVazio) {
+
+        const parametros = new URLSearchParams(window.location.search);
+        const evento = parametros.get("evento");
+
+        if (evento === "planeta") {
+
+            resultadoPlaneta.hidden = false;
+
+        }
+
+        else if (evento === "pinkvenom") {
+
+            resultadoPinkVenom.hidden = false;
+
+        }
+
+        else {
+
+            resultadoVazio.hidden = false;
+
+        }
     }
 
-    lista.innerHTML = filtrados.map(evento => `
-        <article class="evento-card">
-            <img src="${evento.imagem}" alt="${evento.nome}">
-            <div class="evento-info">
-                <span class="evento-categoria">${evento.categoria}</span>
-                <h3>${evento.nome}</h3>
-                <p>${evento.descricao}</p>
-                <p>⌖ ${evento.local}</p>
-                <p>▣ ${evento.data}</p>
-                <p>◷ ${evento.horario}</p>
-                <span class="evento-preco">
-                    R$ ${evento.preco.toFixed(2).replace(".", ",")}
-                </span>
-            </div>
-        </article>
-    `).join("");
-}
-
-document.addEventListener("DOMContentLoaded", mostrarEventos);
+});

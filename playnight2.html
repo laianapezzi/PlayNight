@@ -4,46 +4,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play Night | Eventos</title>
+    <title>PLAYNIGHT | Eventos</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
+
 <body>
 
 <header class="cabecalho">
-    <a href="index.html" class="logo">
-        <img src="imagens/logo.png" alt="Logo Play Night">
-        <span>PLAY NIGHT</span>
-    </a>
+    <a href="index.html" class="logo">PLAY<span>NIGHT</span></a>
+
+    <button class="menu-botao" id="menuBotao" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+    </button>
 
     <nav class="menu">
         <a href="index.html">Início</a>
-        <a href="playnight.html">Explorar</a>
-        <a class="ativo" href="playnight2.html">Eventos</a>
+        <a href="playnight.html">Encontrar eventos</a>
+        <a href="index.html#sobre">Sobre nós</a>
     </nav>
 </header>
 
-<main class="pagina-eventos">
-    <section class="cabecalho-pagina">
-        <p class="subtitulo">ESCOLHE TEU PRÓXIMO DESTINO</p>
-        <h1>Eventos para <span>aproveitar.</span></h1>
-        <p id="resumoBusca">Descobre opções que combinam contigo.</p>
+<main class="pagina-detalhes">
+
+    <section id="resultado-vazio" class="resultado-vazio" hidden>
+        <h1>Evento não encontrado</h1>
+        <p>Escolha um dos eventos disponíveis para conferir os detalhes.</p>
+        <a href="index.html" class="botao">Voltar ao início</a>
     </section>
 
-    <div class="barra-resultados">
-        <h2>Eventos encontrados</h2>
-        <a href="playnight.html" class="link-voltar">Alterar filtros ↗</a>
-    </div>
+    <!-- PLANETA ATLÂNTIDA -->
 
-    <section id="listaEventos" class="grade-eventos">
-        <p class="mensagem-vazia">
-            Usa a página Explorar para encontrar eventos.
-        </p>
+    <section id="resultado-planeta" class="detalhe-evento" hidden>
+
+        <img src="imagens/planeta atlantida.png"
+             alt="Planeta Atlântida 2027">
+
+        <div class="texto-detalhe">
+            <p class="subtitulo">SHOWS E FESTIVAIS</p>
+
+            <h1>Planeta Atlântida 2027</h1>
+
+            <p>
+                O Planeta Atlântida reúne diferentes artistas e estilos
+                musicais em um dos maiores festivais de música do Sul do Brasil.
+            </p>
+
+            <div class="dados-evento">
+                <p><strong>Data:</strong> 29 e 30 de janeiro de 2027</p>
+                <p><strong>Local:</strong> SABA, Xangri-Lá - RS</p>
+            </div>
+
+            <a href="https://planetaatlantida.com.br/"
+               target="_blank" rel="noopener noreferrer"
+               class="botao">
+                Acessar site oficial
+            </a>
+        </div>
+
     </section>
+
+    <!-- PINK VENOM -->
+
+    <section id="resultado-pinkvenom" class="detalhe-evento" hidden>
+
+        <img src="imagens/festa.png" alt="Pink Venom em Porto Alegre">
+
+        <div class="texto-detalhe">
+            <p class="subtitulo">MÚSICA E FESTA</p>
+
+            <h1>Pink Venom em Porto Alegre</h1>
+
+            <p>
+                Uma opção para quem gosta de música e quer aproveitar
+                uma experiência diferente em Porto Alegre.
+            </p>
+
+            <div class="dados-evento">
+                <p><strong>Data informada:</strong> 5 de dezembro</p>
+                <p><strong>Local informado:</strong> Porto Alegre - RS</p>
+            </div>
+
+            <a href="https://bileto.sympla.com.br/event/129669/d/426717/s/2759795"
+               target="_blank" rel="noopener noreferrer"
+               class="botao">
+                Acessar página do evento
+            </a>
+        </div>
+
+    </section>
+
+    <!-- LISTA DE EVENTOS -->
+
+    <section class="lista-eventos">
+        <div class="titulo-secao">
+            <p class="subtitulo">DESCUBRA MAIS</p>
+            <h2>Outros eventos disponíveis</h2>
+        </div>
+
+        <div class="grade-eventos-ficticios">
+
+            <!-- EVENTO FICTÍCIO 1: ALTERE AS INFORMAÇÕES AQUI -->
+
+            <article class="card-ficticio">
+                <div class="imagem-ficticia imagem-neon">
+
+                    <span>EVENTO FICTÍCIO</span>
+                </div>
+
+                <div class="informacoes-evento">
+                    <h3>Reggae no Parque</h3>
+                    <img src="imagens/atração1.png">
+                    <p>Uma festa com reggae e Bob Marley.</p>
+                    <span class="categoria">MÚSICA, FESTA E CULTURA.</span>
+                </div>
+            </article>
+
+            <!-- EVENTO FICTÍCIO 2: ALTERE AS INFORMAÇÕES AQUI -->
+
+            <article class="card-ficticio">
+                <div class="imagem-ficticia imagem-retro">
+                    <span>EVENTO FICTÍCIO</span>
+                </div>
+
+                <div class="informacoes-evento">
+                    <h3>Noite 2000</h3>
+                    <p>Uma viagem musical pelos maiores sucessos dos anos 2000.</p>
+                    <span class="categoria">FESTA TEMÁTICA</span>
+                </div>
+            </article>
+
+            <!-- EVENTO FICTÍCIO 3: ALTERE AS INFORMAÇÕES AQUI -->
+
+            <article class="card-ficticio">
+                <div class="imagem-ficticia imagem-aurora">
+                    <span>EVENTO FICTÍCIO</span>
+                </div>
+
+                <div class="informacoes-evento">
+                    <h3>Festival Aurora</h3>
+                    <p>Um festival imaginário que reúne música e arte.</p>
+                    <span class="categoria">FESTIVAL</span>
+                </div>
+            </article>
+
+        </div>
+            </article>
+
+        </div>
+    </section>
+
 </main>
 
 <footer class="rodape">
-    <p>PLAY NIGHT © 2026 — Encontra teu próximo rolê.</p>
+    <a href="index.html" class="logo">PLAY<span>NIGHT</span></a>
+
+    <div class="links-rodape">
+        <a href="index.html#sobre">Sobre nós</a>
+        <a href="playnight.html">Encontrar eventos</a>
+    </div>
+
+    <p>© 2026 PLAYNIGHT. Todos os direitos reservados.</p>
 </footer>
 
 </body>

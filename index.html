@@ -4,92 +4,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play Night | Início</title>
+    <title>PLAYNIGHT | Descubra seu próximo rolê</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+    <script src="js/" defer></script>
 </head>
+
 <body>
 
 <header class="cabecalho">
-    <a href="index.html" class="logo">
-        <img src="imagens/logo.png" alt="Logo Play Night">
-        <span>PLAY NIGHT</span>
-    </a>
+    <a href="index.html" class="logo">PLAY<span>NIGHT</span></a>
+
+    <button class="menu-botao" id="menuBotao" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+    </button>
 
     <nav class="menu">
-        <a class="ativo" href="index.html">Início</a>
-        <a href="playnight.html">Explorar</a>
-        <a href="playnight2.html">Eventos</a>
+        <a href="index.html" class="selecionado">Início</a>
+        <a href="playnight.html">Encontrar eventos</a>
+        <a href="index.html#sobre">Sobre nós</a>
     </nav>
 </header>
 
 <main>
-    <section class="hero">
-        <div class="hero-conteudo">
-            <p class="subtitulo">A NOITE É TUA</p>
-            <h1>Descobre teu próximo <span>rolê.</span></h1>
+
+    <!-- APRESENTAÇÃO PRINCIPAL -->
+
+    <section class="apresentacao">
+        <div class="apresentacao-conteudo">
+            <p class="subtitulo">SEU PRÓXIMO ROLÊ COMEÇA AQUI</p>
+
+            <h1>Descubra eventos que combinam com você.</h1>
+
             <p>
-                Os melhores eventos, experiências e lugares
-                para aproveitar sem gastar muito.
+                Shows, festas e experiências para aproveitar.
+                Encontre opções que combinam com seus gostos e
+                descubra novos lugares.
             </p>
-            <a href="playnight.html" class="botao">EXPLORAR EVENTOS</a>
-        </div>
 
-        <div class="hero-imagem">
-            <img src="imagens/destaque.jpg" alt="Evento noturno">
+            <a href="playnight.html" class="botao">Encontrar meu evento</a>
         </div>
     </section>
 
-    <section class="categorias">
+    <!-- EVENTOS EM DESTAQUE -->
+
+    <section class="secao-eventos">
         <div class="titulo-secao">
-            <p class="subtitulo">ENCONTRA O TEU ESTILO</p>
-            <h2>O que tu quer fazer?</h2>
+            <p class="subtitulo">ESCOLHIDOS PARA VOCÊ</p>
+            <h2>Eventos em destaque</h2>
+            <p>Algumas opções para começar a planejar seu próximo rolê.</p>
         </div>
 
-        <div class="grade-categorias">
-            <a href="playnight.html?categoria=Festas" class="categoria-card">
-                <img src="imagens/festa.jpg" alt="Festas">
-                <div class="categoria-texto">
-                    <h3>Festas</h3>
-                    <span>Descobre a noite</span>
-                </div>
-            </a>
+        <div class="grade-eventos">
 
-            <a href="playnight.html?categoria=Shows" class="categoria-card">
-                <img src="imagens/show.jpg" alt="Shows">
-                <div class="categoria-texto">
-                    <h3>Shows</h3>
-                    <span>Vive a música</span>
-                </div>
-            </a>
+            <article class="card-evento">
+                <img src="imagens/planeta atlantida.png"
+                     alt="Divulgação do Planeta Atlântida">
 
-            <a href="playnight.html?categoria=Esportes" class="categoria-card">
-                <img src="imagens/esporte.jpg" alt="Esportes">
-                <div class="categoria-texto">
-                    <h3>Esportes</h3>
-                    <span>Movimenta teu dia</span>
-                </div>
-            </a>
+                <div class="informacoes-evento">
+                    <span class="categoria">SHOWS E FESTIVAIS</span>
+                    <h3>Planeta Atlântida 2027</h3>
+                    <p>Xangri-Lá - RS</p>
+                    <p>29 e 30 de janeiro de 2027</p>
 
-            <a href="playnight.html?categoria=Cultura" class="categoria-card">
-                <img src="imagens/cultura.jpg" alt="Cultura">
-                <div class="categoria-texto">
-                    <h3>Cultura</h3>
-                    <span>Explora experiências</span>
+                    <a href="playnight2.html?evento=planeta" class="link-evento">
+                        Ver evento
+                    </a>
                 </div>
-            </a>
+            </article>
+
+            <article class="card-evento">
+                <img src="imagens/festa.png"
+                     alt="Imagem de divulgação de festa">
+
+                <div class="informacoes-evento">
+                    <span class="categoria">FESTAS</span>
+                    <h3>Pink Venom em Porto Alegre</h3>
+                    <p>Porto Alegre - RS</p>
+                    <p>5 de dezembro</p>
+
+                    <a href="playnight2.html?evento=pinkvenom" class="link-evento">
+                        Ver evento
+                    </a>
+                </div>
+            </article>
+
         </div>
     </section>
 
-    <section class="chamada">
-        <p class="subtitulo">TEU TEMPO. TEU DINHEIRO. TEU ROLÊ.</p>
-        <h2>Tem sempre algo acontecendo.</h2>
-        <a href="playnight.html" class="botao">ENCONTRAR EVENTOS</a>
+    <!-- SOBRE NÓS -->
+
+    <section class="secao-sobre" id="sobre">
+
+        <div class="titulo-secao">
+            <p class="subtitulo">QUEM SOMOS</p>
+            <h2>Sobre nós</h2>
+        </div>
+
+        <div class="conteudo-sobre">
+            <p>
+                O PLAYNIGHT surgiu com a ideia de facilitar a busca por
+                eventos, festas e experiências. Queremos conectar pessoas
+                a momentos especiais, reunindo opções de diferentes estilos
+                e lugares em um só espaço.
+            </p>
+
+            <p>
+                Nosso objetivo é tornar mais simples descobrir o que está
+                acontecendo perto de você e encontrar um evento que combine
+                com seus interesses.
+            </p>
+        </div>
+
+        <div class="titulo-secao eventos-criados">
+            <p class="subtitulo">CRIATIVIDADE E EXPERIÊNCIAS</p>
+            <h2>Eventos criados por nós</h2>
+            <p>Conheça algumas ideias fictícias desenvolvidas pela nossa equipe.</p>
+        </div>
+
+        <div class="grade-eventos-ficticios">
+
+            <!-- EVENTO FICTÍCIO 1: ALTERE AS INFORMAÇÕES AQUI -->
+
+            <article class="card-ficticio">
+                <div class="imagem-ficticia imagem-neon">
+                    
+                    <span>EVENTO FICTÍCIO</span>
+                </div>
+
+                <div class="informacoes-evento">
+                    <h3>Neon Sunset</h3>
+                    <p>Uma festa com música, luzes e uma atmosfera colorida.</p>
+                    <span class="categoria">MÚSICA E FESTA</span>
+                </div>
+            </article>
+
+            <!-- EVENTO FICTÍCIO 2: ALTERE AS INFORMAÇÕES AQUI -->
+
+            <article class="card-ficticio">
+                <div class="imagem-ficticia imagem-retro">
+                    <span>EVENTO FICTÍCIO</span>
+                </div>
+
+                <div class="informacoes-evento">
+                    <h3>Noite 2000</h3>
+                    <p>Uma viagem musical pelos maiores sucessos dos anos 2000.</p>
+                    <span class="categoria">FESTA TEMÁTICA</span>
+                </div>
+            </article>
+
+            <!-- EVENTO FICTÍCIO 3: ALTERE AS INFORMAÇÕES AQUI -->
+
+            <article class="card-ficticio">
+                <div class="imagem-ficticia imagem-aurora">
+                    <span>EVENTO FICTÍCIO</span>
+                </div>
+
+                <div class="informacoes-evento">
+                    <h3>Festival Aurora</h3>
+                    <p>Um festival imaginário que reúne música e arte.</p>
+                    <span class="categoria">FESTIVAL</span>
+                </div>
+            </article>
+
+        </div>
     </section>
+
 </main>
 
 <footer class="rodape">
-    <p>PLAY NIGHT © 2026 — Encontra teu próximo rolê.</p>
+    <a href="index.html" class="logo">PLAY<span>NIGHT</span></a>
+
+    <div class="links-rodape">
+        <a href="index.html#sobre">Sobre nós</a>
+        <a href="playnight.html">Encontrar eventos</a>
+    </div>
+
+    <p>© 2026 PLAYNIGHT. Todos os direitos reservados.</p>
 </footer>
 
 </body>

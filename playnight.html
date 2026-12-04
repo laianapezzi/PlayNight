@@ -4,89 +4,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play Night | Explorar</title>
+    <title>PLAYNIGHT | Encontre seu evento</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
+
 <body>
 
 <header class="cabecalho">
-    <a href="index.html" class="logo">
-        <img src="imagens/logo.png" alt="Logo Play Night">
-        <span>PLAY NIGHT</span>
-    </a>
+    <a href="index.html" class="logo">PLAY<span>NIGHT</span></a>
+
+    <button class="menu-botao" id="menuBotao" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+    </button>
 
     <nav class="menu">
         <a href="index.html">Início</a>
-        <a class="ativo" href="playnight.html">Explorar</a>
-        <a href="playnight2.html">Eventos</a>
+        <a href="playnight.html" class="selecionado">Encontrar eventos</a>
+        <a href="index.html#sobre">Sobre nós</a>
     </nav>
 </header>
 
-<main class="pagina-explorar">
-    <section class="cabecalho-pagina">
-        <p class="subtitulo">ENCONTRA TEU PRÓXIMO ROLÊ</p>
-        <h1>O que vamos fazer <span>hoje?</span></h1>
-        <p>Escolhe tuas preferências e encontra algo que combine contigo.</p>
-    </section>
+<main class="pagina-filtro">
 
-    <section class="explorar-layout">
-        <div class="filtros">
-            <h2>Personaliza tua busca</h2>
-            <p class="descricao">Conta pra gente o que tu procura.</p>
+    <div class="filtro-container">
 
-            <form id="formBusca">
-                <label>O que tu quer fazer?</label>
-
-                <div class="opcoes">
-                    <label><input type="checkbox" name="categoria" value="Festas"> Festas</label>
-                    <label><input type="checkbox" name="categoria" value="Shows"> Shows</label>
-                    <label><input type="checkbox" name="categoria" value="Dança"> Dança</label>
-                    <label><input type="checkbox" name="categoria" value="Esportes"> Esportes</label>
-                    <label><input type="checkbox" name="categoria" value="Música"> Música</label>
-                    <label><input type="checkbox" name="categoria" value="Cultura"> Cultura</label>
-                </div>
-
-                <label for="localizacao">Onde tu quer ir?</label>
-                <input type="text" id="localizacao" placeholder="Ex: Porto Alegre">
-
-                <button type="button" class="botao-secundario" onclick="buscarLocalizacao()">
-                    <span>⌖</span> Usar minha localização
-                </button>
-
-                <label for="preco">Quanto tu pretende gastar?</label>
-                <div class="campo-preco">
-                    <span>R$</span>
-                    <input type="number" id="preco" min="0" placeholder="Ex: 100">
-                </div>
-
-                <button type="submit" class="botao botao-busca">
-                    ENCONTRAR EVENTOS
-                </button>
-            </form>
+        <div class="titulo-filtro">
+            <p class="subtitulo">SEU PRÓXIMO ROLÊ</p>
+            <h1>Vamos encontrar um evento para você?</h1>
+            <p>Responda às perguntas e descubra uma opção que combina com seus gostos.</p>
         </div>
 
-        <div class="explorar-imagens">
-            <div class="imagem-explorar grande">
-                <img src="imagens/festa.jpg" alt="Festa">
-                <span>Vive a noite</span>
+        <form id="formFiltro">
+
+            <div class="campo-filtro">
+                <label for="gosto">1. Que tipo de evento você prefere?</label>
+
+                <select id="gosto" name="gosto" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="shows">Shows e festivais</option>
+                    <option value="festas">Festas e celebrações</option>
+                </select>
             </div>
 
-            <div class="imagem-explorar">
-                <img src="imagens/show.jpg" alt="Show">
-                <span>Sente a música</span>
+            <div class="campo-filtro">
+                <label for="localizacao">2. Onde você gostaria de ir?</label>
+
+                <select id="localizacao" name="localizacao" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="porto-alegre">Porto Alegre</option>
+                    <option value="xangri-la">Litoral - RS</option>
+                    <option value="qualquer">Não tenho preferência</option>
+                </select>
             </div>
 
-            <div class="imagem-explorar">
-                <img src="imagens/esporte.jpg" alt="Esporte">
-                <span>Experimenta algo novo</span>
+            <div class="campo-filtro">
+                <label for="experiencia">3. Qual experiência mais combina com você?</label>
+
+                <select id="experiencia" name="experiencia" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="musica">Música e apresentações</option>
+                    <option value="celebracao">Diversão e celebração</option>
+                </select>
             </div>
-        </div>
-    </section>
+
+            <button type="submit" class="botao botao-filtro">
+                Encontrar evento
+            </button>
+
+        </form>
+
+    </div>
+
 </main>
 
+<!-- MODAL COM O RESULTADO DO FILTRO -->
+
+<div id="modalResultado" class="modal-resultado" aria-hidden="true">
+
+    <div class="conteudo-modal" role="dialog" aria-modal="true"
+         aria-labelledby="tituloResultado">
+
+        <button type="button" id="fecharModal" class="fechar-modal"
+                aria-label="Fechar">×</button>
+
+        <p class="subtitulo">SEU PRÓXIMO ROLÊ</p>
+
+        <h2 id="tituloResultado">Encontramos um evento para você!</h2>
+
+        <p id="descricaoResultado"></p>
+
+        <a id="linkResultado" href="#" class="botao">
+            Conhecer o evento
+        </a>
+
+    </div>
+
+</div>
+
 <footer class="rodape">
-    <p>PLAY NIGHT © 2026 — Encontra teu próximo rolê.</p>
+    <a href="index.html" class="logo">PLAY<span>NIGHT</span></a>
+
+    <div class="links-rodape">
+        <a href="index.html#sobre">Sobre nós</a>
+        <a href="index.html">Início</a>
+    </div>
+
+    <p>© 2026 PLAYNIGHT. Todos os direitos reservados.</p>
 </footer>
 
 </body>
